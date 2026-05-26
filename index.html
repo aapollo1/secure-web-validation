@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkblue;
+        }
+
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+
+    <script>
+        function validateForm() {
+
+            let email = document.forms["registerForm"]["email"].value;
+            let password = document.forms["registerForm"]["password"].value;
+            let confirmPassword = document.forms["registerForm"]["confirm_password"].value;
+
+            let errorMessage = "";
+
+            // Email validation
+            let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+            if (!email.match(emailPattern)) {
+                errorMessage += "Please enter a valid email address.<br>";
+            }
+
+            // Password length validation
+            if (password.length < 6) {
+                errorMessage += "Password must be at least 6 characters long.<br>";
+            }
+
+            // Password match validation
+            if (password !== confirmPassword) {
+                errorMessage += "Passwords do not match.<br>";
+            }
+
+            // Display errors
+            if (errorMessage !== "") {
+                document.getElementById("error").innerHTML = errorMessage;
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>User Registration</h2>
+
+    <form name="registerForm"
+          action="register.php"
+          method="POST"
+          onsubmit="return validateForm()">
+
+        <input type="email"
+               name="email"
+               placeholder="Enter Email"
+               required>
+
+        <input type="password"
+               name="password"
+               placeholder="Enter Password"
+               required>
+
+        <input type="password"
+               name="confirm_password"
+               placeholder="Confirm Password"
+               required>
+
+        <button type="submit">Register</button>
+
+        <div id="error" class="error"></div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
